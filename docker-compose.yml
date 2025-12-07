@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: todo_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    volumes:
+      - "todo_postgres_data:/var/lib/postgresql/data"
+
+volumes:
+  todo_postgres_data:
