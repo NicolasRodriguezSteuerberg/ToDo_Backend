@@ -1,0 +1,5 @@
+springdoc:
+  swagger-ui:
+    path: /docs
+  api-docs:
+    path: /docs/api
