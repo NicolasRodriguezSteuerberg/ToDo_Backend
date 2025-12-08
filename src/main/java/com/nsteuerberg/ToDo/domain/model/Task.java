@@ -19,7 +19,7 @@ public class Task {
     private Long userId;
 
     public Task(String title, String description, Long userId) {
-        if (title.isBlank()) throw new InvalidCreateException("Can't create a task with empty title");
+        if (title == null || title.isBlank()) throw new InvalidCreateException("Can't create a task with empty title");
         if (userId == null) throw new InvalidCreateException("Can't create a task without a valid user");
         this.title = title.trim();
         this.description = description != null? description.trim(): null;
@@ -41,7 +41,7 @@ public class Task {
 
     public void update(String title, String description, Boolean completed) {
         if (
-                (title == null  || title.isBlank())
+                (title == null || title.isBlank())
                 && (description == null || description.isBlank())
                 && completed == null
         ) {
